@@ -42,6 +42,7 @@ export default defineConfig({
         items: [
           script('towscenarios', 'Tow Scenarios'),
           script('winch', 'Winch System'),
+          script('durabuild', 'Durabuild Tow Trucks'),
           script('pawnshop', 'Pawnshop'),
           script('moneywash', 'Money Wash'),
           script('ammunation', 'Ammunation', false),

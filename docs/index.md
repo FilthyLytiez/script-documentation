@@ -23,6 +23,7 @@ import { withBase } from 'vitepress'
 <div class="section-title" id="scripts">Scripts</div>
 <div class="script-cards">
   <a class="script-card" :href="withBase('/towscenarios/')"><img :src="withBase('/images/towscenarios.jpg')" alt="Tow Scenarios"><div class="body"><div class="name">Tow Scenarios</div><div class="desc">A full tow company with accident scenes, fires, a chop shop and player owned businesses.</div></div></a>
+  <a class="script-card" :href="withBase('/durabuild/')"><img :src="withBase('/images/durabuild.jpg')" alt="Durabuild Tow Trucks"><div class="body"><div class="name">Durabuild Tow Trucks</div><div class="desc">Hydraulic A-frame tow trucks with a boom winch, operator controls and safety chains.</div></div></a>
   <a class="script-card" :href="withBase('/winch/')"><img :src="withBase('/images/winch.jpg')" alt="Winch System"><div class="body"><div class="name">Winch System</div><div class="desc">Rope winching for tow trucks with positional winch sound.</div></div></a>
   <a class="script-card" :href="withBase('/pawnshop/')"><img :src="withBase('/images/pawnshop.jpg')" alt="Pawnshop Management"><div class="body"><div class="name">Pawnshop Management</div><div class="desc">A player owned pawnshop with export runs, pricing and employee grades.</div></div></a>
   <a class="script-card" :href="withBase('/moneywash/')"><img :src="withBase('/images/moneywash.jpg')" alt="Money Wash Management"><div class="body"><div class="name">Money Wash Management</div><div class="desc">Wash dirty money through a player owned laundrette.</div></div></a>
