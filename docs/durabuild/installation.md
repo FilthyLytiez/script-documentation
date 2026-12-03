@@ -14,23 +14,51 @@
 
 1. Drop the `filthy_durabuild` folder into your resources.
 2. Add `ensure filthy_durabuild` to your server cfg, after the requirements above.
-3. Add the safety chains item to your inventory (see below).
+3. Add the safety chains item below to your inventory and copy its icon into the images folder.
 4. Restart the server.
 
 There is no SQL file to import.
 
-## Safety chains item
+## Items
 
-The chains are an inventory item called `tow_safety_chains`. Fitting them takes one set from the player, and taking
-them off gives it back.
+The safety chains are the only custom item. Fitting them takes one set from the player, and taking them off gives
+it back. `Config.Chains.Item` in `shared/config.lua` must match the name you register, or set it to `false` to fit
+chains without an item.
 
-For `ox_inventory`, copy the entry from `install/ox_inventory_items.lua` into `ox_inventory/data/items.lua`, and copy
-`install/images/tow_safety_chains.png` into `ox_inventory/web/images`. For other inventories, add an item with the same
-name.
+| Item | Used for | Icon |
+|---|---|---|
+| `tow_safety_chains` | Fitting safety chains to a towed vehicle | [Download](/items/tow_safety_chains.png) |
 
-Set `Config.Chains.Item = false` if you want chains without an item.
+::: code-group
 
-The spare tyre and battery in the spares bin are the Tow Scenarios items `spare_tire` and `replacement_battery`.
+```lua [ox_inventory]
+-- data/items.lua
+['tow_safety_chains'] = {
+    label = 'Tow Safety Chains',
+    weight = 2500,
+    stack = true,
+    close = true,
+    description = 'Galvanised safety chains with grab hooks. Fit them before towing a vehicle on the A-frame.',
+},
+```
+
+```lua [qb / ps / qs inventory]
+-- items.lua
+tow_safety_chains = { name = 'tow_safety_chains', label = 'Tow Safety Chains', weight = 2500, type = 'item', image = 'tow_safety_chains.png', unique = false, useable = false, shouldClose = true, description = 'Galvanised safety chains with grab hooks. Fit them before towing a vehicle on the A-frame.' },
+```
+
+:::
+
+Both entries and the icon are also in the `install` folder of the script.
+
+The spares bin also hands out `spare_tire` and `replacement_battery`. They are the Tow Scenarios items, so they are
+already in your inventory if Tow Scenarios is installed. Their icons are on the
+[Tow Scenarios installation](/towscenarios/installation#items) page.
+
+::: tip Weapons
+`WEAPON_CROWBAR` and `WEAPON_FIREEXTINGUISHER` from the spares bin are standard weapons and already exist in every
+inventory. They are not items and do not go in your items file.
+:::
 
 ## Who can use the trucks
 
